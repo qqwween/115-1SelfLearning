@@ -8,8 +8,12 @@ notion = Client(auth=os.getenv("NOTION-TOKEN"))
 
 app = Flask(__name__)
 
+@app.route("/", methods=["GET"])
+def index() -> str:
+    return "Hello World"
+
 @app.route("/send", methods=["GET"])
-def sendMessage() -> None:
+def sendMessage() -> str:
     title = request.args.get("title")
     date = request.args.get("date")
     amount = request.args.get("amount")
